@@ -1,0 +1,95 @@
+:root {
+    --p: #00f2fe;
+    --s: #7000ff;
+    --bg: #05060a;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: 
+        radial-gradient(circle at 20% 20%, #1a1a40, transparent 40%),
+        radial-gradient(circle at 80% 80%, #2a103a, transparent 40%);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 35px;
+    padding: 35px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.logo span { color: var(--p); text-shadow: 0 0 15px var(--p); }
+
+input {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 2px solid #333;
+    border-radius: 15px;
+    padding: 12px;
+    color: white;
+    font-size: 22px;
+    text-align: center;
+    margin: 15px 0;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input:focus { border-color: var(--p); }
+
+.glow-btn {
+    background: linear-gradient(135deg, var(--p), var(--s));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    width: 100%;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+.timer-circle { position: relative; width: 70px; height: 70px; }
+svg { width: 70px; height: 70px; transform: rotate(-90deg); }
+circle {
+    fill: none;
+    stroke: var(--p);
+    stroke-width: 4;
+    stroke-dasharray: 201;
+    stroke-dashoffset: 0;
+    transition: 1s linear;
+}
+
+#timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+.bottom-controls { display: flex; gap: 10px; margin-top: 20px; }
+.secondary-btn { background: rgba(255,255,255,0.05); color: #ccc; border: none; padding: 10px; border-radius: 10px; cursor: pointer; flex: 1; }
+
+.shake { animation: shake 0.3s ease-in-out; border-color: #ff0055 !important; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.leader-row { display: flex; justify-content: space-between; padding: 8px 5px; border-bottom: 1px solid rgba(255,255,255,0.1); }
